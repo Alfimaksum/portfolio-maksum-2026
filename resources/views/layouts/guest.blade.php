@@ -47,7 +47,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 
-    <!-- Alpine.js -->
+    <!-- Alpine.js Intersect Plugin & Alpine.js Core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
@@ -56,6 +57,23 @@
             background-color: #2563eb;
             color: #ffffff;
         }
+
+        /* Custom Modern Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 9999px;
+            border: 2px solid #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
         .blue-gradient-text {
             background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
             -webkit-background-clip: text;
@@ -73,15 +91,50 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.85);
         }
+
+        /* Ambient Floating Mesh Glow Animation */
+        @keyframes orbFloatA {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(30px, -20px) scale(1.08); }
+        }
+        @keyframes orbFloatB {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-25px, 25px) scale(0.95); }
+        }
+        @keyframes orbFloatC {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(20px, 30px) scale(1.05); }
+        }
+        .animate-orb-a {
+            animation: orbFloatA 14s ease-in-out infinite;
+        }
+        .animate-orb-b {
+            animation: orbFloatB 18s ease-in-out infinite;
+        }
+        .animate-orb-c {
+            animation: orbFloatC 16s ease-in-out infinite;
+        }
+
+        /* Global Scroll Reveal Micro-Interactions */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-on-scroll.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between">
 
-    <!-- Subtle Technical Grid & Ambient Glow Orbs (Inspired by Modern Bento UI) -->
+    <!-- Subtle Technical Grid & Ambient Animated Glow Orbs -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-grid-pattern" aria-hidden="true">
-        <div class="absolute -top-32 left-1/4 w-[42rem] h-[42rem] bg-gradient-to-br from-blue-400/15 via-sky-300/10 to-transparent rounded-full blur-3xl"></div>
-        <div class="absolute top-1/3 -right-32 w-[38rem] h-[38rem] bg-gradient-to-bl from-indigo-300/15 via-blue-200/10 to-transparent rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 left-10 w-[36rem] h-[36rem] bg-gradient-to-tr from-sky-400/10 via-blue-100/20 to-transparent rounded-full blur-3xl"></div>
+        <div class="absolute -top-32 left-1/4 w-[42rem] h-[42rem] bg-gradient-to-br from-blue-400/15 via-sky-300/10 to-transparent rounded-full blur-3xl animate-orb-a"></div>
+        <div class="absolute top-1/3 -right-32 w-[38rem] h-[38rem] bg-gradient-to-bl from-indigo-300/15 via-blue-200/10 to-transparent rounded-full blur-3xl animate-orb-b"></div>
+        <div class="absolute bottom-10 left-10 w-[36rem] h-[36rem] bg-gradient-to-tr from-sky-400/10 via-blue-100/20 to-transparent rounded-full blur-3xl animate-orb-c"></div>
     </div>
 
     <!-- Sticky Navigation -->
@@ -127,5 +180,68 @@
     <!-- Footer -->
     @include('guest.layouts.footer')
 
+    <!-- Floating Quick-Action Dock & Back-to-Top (Product Landing Page Feature) -->
+    <div 
+        x-data="{ showDock: false }" 
+        @scroll.window="showDock = (window.pageYOffset > 350)"
+        x-show="showDock"
+        x-cloak
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-8 scale-90"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-8 scale-90"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-fit px-4"
+    >
+        <div class="px-4 py-2 rounded-full bg-white/85 backdrop-blur-2xl border border-white/90 shadow-2xl shadow-blue-500/20 flex items-center gap-2 sm:gap-3 text-xs font-semibold text-slate-700">
+            <a href="#home" class="px-2.5 py-1 rounded-full hover:bg-blue-50 hover:text-blue-600 transition duration-200 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span>Beranda</span>
+            </a>
+            <span class="text-slate-300">•</span>
+            <a href="#projects" class="px-2.5 py-1 rounded-full hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                <span>Portofolio</span>
+            </a>
+            <span class="text-slate-300">•</span>
+            <a href="#skills" class="hidden sm:inline px-2.5 py-1 rounded-full hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                <span>Keahlian</span>
+            </a>
+            <span class="hidden sm:inline text-slate-300">•</span>
+            <a href="#contact" class="px-2.5 py-1 rounded-full hover:bg-blue-50 hover:text-blue-600 transition duration-200">
+                <span>Kontak</span>
+            </a>
+            <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
+            <button 
+                @click="window.scrollTo({ top: 0, behavior: 'smooth' })" 
+                class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 shadow-md shadow-blue-500/30 transition hover:scale-105 active:scale-95"
+                aria-label="Kembali ke Bagian Atas"
+                title="Kembali ke Atas"
+            >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Global Scroll Reveal Observer Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
 </body>
 </html>

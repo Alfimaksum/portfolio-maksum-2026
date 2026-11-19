@@ -2,26 +2,38 @@
 
 @section('content')
     <div class="space-y-12 md:space-y-20">
-        <!-- Hero Feature -->
+        <!-- Hero Feature (Interactive Landing Page Entry) -->
         @include('guest.features.hero.index')
 
         <!-- About Narrative Feature -->
-        @include('guest.features.about.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.about.index')
+        </div>
 
         <!-- Skills Engineering Arsenal Feature -->
-        @include('guest.features.skills.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.skills.index')
+        </div>
 
         <!-- Featured Projects Showcase Feature -->
-        @include('guest.features.projects.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.projects.index')
+        </div>
 
         <!-- Journey & Academic Milestones Feature -->
-        @include('guest.features.journey.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.journey.index')
+        </div>
 
         <!-- Verified Certificates Feature -->
-        @include('guest.features.certificates.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.certificates.index')
+        </div>
 
         <!-- Contact & Discussion Feature -->
-        @include('guest.features.contact.index')
+        <div class="reveal-on-scroll">
+            @include('guest.features.contact.index')
+        </div>
     </div>
 @endsection
 
