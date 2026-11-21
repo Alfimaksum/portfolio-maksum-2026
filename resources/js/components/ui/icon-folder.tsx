@@ -191,7 +191,7 @@ export function IconFolder({
         setIsHovered(false);
         setActiveIconIndex(null);
       }}
-      className={`icon-folder-root relative isolate h-[290px] w-full max-w-[420px] cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+      className={`icon-folder-root relative isolate h-[315px] w-full max-w-[420px] cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
       style={{
         color: t.ink,
         letterSpacing: '-0.02em',
@@ -300,7 +300,7 @@ export function IconFolder({
       {/* Front Glass Pocket Panel */}
       <div
         ref={frontRef}
-        className="absolute inset-x-0 bottom-0 h-[184px] overflow-hidden backdrop-blur-2xl backdrop-saturate-150 shadow-xl shadow-blue-500/5"
+        className="absolute inset-x-0 bottom-0 h-[208px] overflow-hidden backdrop-blur-2xl backdrop-saturate-150 shadow-xl shadow-blue-500/5"
         style={{
           background: t.front,
           clipPath: frontPath ? `path('${frontPath}')` : undefined,
@@ -321,11 +321,11 @@ export function IconFolder({
         </svg>
 
         {/* Title & Badges */}
-        <h3 className="m-0 px-5 pt-8 text-xl font-bold tracking-tight text-slate-900 font-display">
+        <h3 className="m-0 px-5 pt-7 text-xl font-bold tracking-tight text-slate-900 font-display">
           {title}
         </h3>
 
-        <div className="mx-5 mt-3 flex flex-wrap gap-1.5 max-h-[72px] overflow-hidden">
+        <div className="mx-5 mt-2.5 flex flex-wrap gap-1.5 max-h-[108px] overflow-visible">
           {tags.map((tag) => {
             const isHighlighted =
               activeIconIndex !== null && icons[activeIconIndex]?.label === tag;

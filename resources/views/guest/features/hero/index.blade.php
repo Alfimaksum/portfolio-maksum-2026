@@ -1,7 +1,7 @@
 <section id="home" class="relative pt-10 md:pt-20 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
     <!-- Huge Editorial Watermark Typography in Background (Inspired by Inspirasi 1, 3, 7) -->
-    <div class="absolute -top-6 sm:-top-12 left-1/2 -translate-x-1/2 w-full select-none pointer-events-none overflow-hidden text-center z-0" aria-hidden="true">
-        <span class="font-display font-black text-7xl sm:text-9xl md:text-[11rem] lg:text-[13rem] tracking-tighter text-blue-900/[0.04] uppercase whitespace-nowrap block">
+    <div class="absolute -top-6 sm:-top-12 inset-x-0 w-full select-none pointer-events-none overflow-hidden text-center z-0" aria-hidden="true">
+        <span class="font-display font-black text-6xl sm:text-8xl md:text-9xl lg:text-[11.5rem] tracking-tight text-blue-900/[0.04] uppercase whitespace-nowrap inline-block mx-auto">
             PORTFOLIO
         </span>
     </div>
