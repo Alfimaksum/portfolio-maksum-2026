@@ -30,6 +30,11 @@
             @include('guest.features.certificates.index')
         </div>
 
+        <!-- Interactive React Glass Folder Showcase -->
+        <div class="reveal-on-scroll" id="archive-folders">
+            <div id="portfolio-folders-root" data-projects='@json($projects)'></div>
+        </div>
+
         <!-- Contact & Discussion Feature -->
         <div class="reveal-on-scroll">
             @include('guest.features.contact.index')

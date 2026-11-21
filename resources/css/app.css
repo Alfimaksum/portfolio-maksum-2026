@@ -9,6 +9,10 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
 
+    --color-background: #f8fafc;
+    --color-foreground: #0f172a;
+    --color-muted-foreground: #64748b;
+
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
     --color-brand-200: #bfdbfe;
