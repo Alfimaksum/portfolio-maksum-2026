@@ -33,17 +33,19 @@ class PortfolioDataSeeder extends Seeder
             'instagram_url' => 'https://instagram.com/Maksunitt',
         ]);
 
-        // 2. Data Skills
+        // 2. Data Skills (Dipisahkan antara Web Development dan Mobile Development)
         $skillsData = [
-            'Web & Mobile' => [
+            'Web Development' => [
                 'Laravel 13',
                 'Livewire 3',
-                'Alpine.js',
                 'TailwindCSS',
+                'Alpine.js',
                 'Filament v3',
                 'PHP 8.3',
-                'HTML/CSS',
                 'JavaScript',
+                'HTML/CSS',
+            ],
+            'Mobile Development' => [
                 'Flutter',
                 'Dart',
                 'Kotlin',

@@ -34,11 +34,16 @@ class SkillResource extends Resource
                                     ->placeholder('e.g., Laravel, PostgreSQL, Docker'),
                                 Forms\Components\Select::make('category')
                                     ->options([
+                                        'Web Development' => 'Web Development',
+                                        'Mobile Development' => 'Mobile Development',
+                                        'UI/UX & Desain' => 'UI/UX & Desain',
+                                        'Database & Data' => 'Database & Data',
+                                        'Jaringan' => 'Jaringan',
+                                        'Soft Skills' => 'Soft Skills',
                                         'Backend Development' => 'Backend Development',
                                         'Frontend Development' => 'Frontend Development',
                                         'Database & Caching' => 'Database & Caching',
                                         'DevOps & Cloud' => 'DevOps & Cloud',
-                                        'Mobile Development' => 'Mobile Development',
                                         'AI & Machine Learning' => 'AI & Machine Learning',
                                         'Tools & Methods' => 'Tools & Methods',
                                     ])
@@ -75,11 +80,12 @@ class SkillResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->color(fn (string $state): string => match ($state) {
-                        'Backend Development' => 'primary',
-                        'Frontend Development' => 'info',
-                        'Database & Caching' => 'success',
-                        'DevOps & Cloud' => 'warning',
-                        'AI & Machine Learning' => 'danger',
+                        'Web Development' => 'primary',
+                        'Mobile Development' => 'info',
+                        'UI/UX & Desain' => 'success',
+                        'Database & Data' => 'warning',
+                        'Jaringan' => 'primary',
+                        'Soft Skills' => 'info',
                         default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('order_column')

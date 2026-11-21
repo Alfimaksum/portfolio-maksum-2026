@@ -1,7 +1,12 @@
-import { initPortfolioFolders } from './mount-folders';
+import { initPortfolioFolders, initSkillsIconFolders } from './mount-folders';
+
+function initAllReactComponents() {
+  initPortfolioFolders();
+  initSkillsIconFolders();
+}
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initPortfolioFolders);
+  document.addEventListener('DOMContentLoaded', initAllReactComponents);
 } else {
-  initPortfolioFolders();
+  initAllReactComponents();
 }
