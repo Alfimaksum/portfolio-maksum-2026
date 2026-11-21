@@ -132,9 +132,9 @@
 
     <!-- Subtle Technical Grid & Ambient Animated Glow Orbs -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-grid-pattern" aria-hidden="true">
-        <div class="absolute -top-32 left-1/4 w-[42rem] h-[42rem] bg-gradient-to-br from-blue-400/15 via-sky-300/10 to-transparent rounded-full blur-3xl animate-orb-a"></div>
-        <div class="absolute top-1/3 -right-32 w-[38rem] h-[38rem] bg-gradient-to-bl from-indigo-300/15 via-blue-200/10 to-transparent rounded-full blur-3xl animate-orb-b"></div>
-        <div class="absolute bottom-10 left-10 w-[36rem] h-[36rem] bg-gradient-to-tr from-sky-400/10 via-blue-100/20 to-transparent rounded-full blur-3xl animate-orb-c"></div>
+        <div class="absolute -top-32 left-1/4 w-[42rem] h-[42rem] bg-linear-to-br bg-gradient-to-br from-blue-400/15 via-sky-300/10 to-transparent rounded-full blur-3xl animate-orb-a"></div>
+        <div class="absolute top-1/3 -right-32 w-[38rem] h-[38rem] bg-linear-to-bl bg-gradient-to-bl from-indigo-300/15 via-blue-200/10 to-transparent rounded-full blur-3xl animate-orb-b"></div>
+        <div class="absolute bottom-10 left-10 w-[36rem] h-[36rem] bg-linear-to-tr bg-gradient-to-tr from-sky-400/10 via-blue-100/20 to-transparent rounded-full blur-3xl animate-orb-c"></div>
     </div>
 
     <!-- Sticky Navigation -->
