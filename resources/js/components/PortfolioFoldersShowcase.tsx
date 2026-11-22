@@ -13,82 +13,95 @@ export interface ProjectItem {
   [key: string]: any;
 }
 
-interface PortfolioFoldersShowcaseProps {
-  projects?: ProjectItem[];
+export interface ProfileItem {
+  id?: number | string;
+  name?: string;
+  headline?: string;
+  phone?: string;
+  email?: string;
+  cv_file_path?: string | null;
+  [key: string]: any;
 }
 
-export default function PortfolioFoldersShowcase({ projects = [] }: PortfolioFoldersShowcaseProps) {
-  // Helper to find projects from Laravel data by keyword or use high-fidelity default
-  const findProject = (keyword: string, fallback: FolderFile): FolderFile => {
-    const found = projects.find((p) =>
-      p.title.toLowerCase().includes(keyword.toLowerCase())
-    );
-    if (!found) return fallback;
+interface PortfolioFoldersShowcaseProps {
+  projects?: ProjectItem[];
+  profile?: ProfileItem | null;
+}
 
-    const tech = Array.isArray(found.tech_stack)
-      ? found.tech_stack.slice(0, 3).join(', ')
-      : found.tech_stack || fallback.meta;
+export default function PortfolioFoldersShowcase({
+  projects = [],
+  profile = null,
+}: PortfolioFoldersShowcaseProps) {
+  const whatsappNumber = '6285852377736';
 
-    return {
-      name: found.title.split(':')[0].trim(),
-      meta: tech || fallback.meta,
-      image: found.thumbnail_url || fallback.image,
-      href: found.demo_url || found.github_url || '#',
-    };
-  };
-
-  // Folder 1: Web & Mobile Engineering
-  const webFiles: FolderFile[] = [
-    findProject('FitCore', {
-      name: 'FitCore Gym System',
-      meta: 'Laravel 13, Tailwind, MySQL',
-      art: 'glacier',
-      href: '#projects',
-    }),
-    findProject('LapangKu', {
-      name: 'LapangKu Mobile App',
-      meta: 'Flutter, Dart, Firebase',
-      art: 'aurora',
-      href: '#projects',
-    }),
-    findProject('Simple POS', {
-      name: 'Simple POS & Inventory',
-      meta: 'TALL Stack, Barcode POS',
-      art: 'verdant',
-      href: '#projects',
-    }),
-  ];
-
-  // Folder 2: UI/UX & Research
-  const uiuxFiles: FolderFile[] = [
-    findProject('SIAKAD', {
-      name: 'SIAKAD & SPADA Polinema',
-      meta: 'SUS Benchmark, Figma UI/UX',
-      art: 'aurora',
-      href: '#projects',
-    }),
-    findProject('Academic', {
-      name: 'Task-Based Usability Study',
-      meta: 'N=30 Responden, UX Matrix',
-      art: 'dusk',
-      href: '#projects',
-    }),
-  ];
-
-  // Folder 3: MAKSUNIT & Branding
-  const brandFiles: FolderFile[] = [
-    findProject('Work Jacket', {
-      name: 'MAKSUNIT Work Jacket TI',
-      meta: 'Desain Apparel & Manufaktur',
+  // 1. Folder 1: Katalog Apparel MAKSUNIT (Komersial & Pemesanan Baju)
+  const apparelFiles: FolderFile[] = [
+    {
+      name: 'Work Jacket TI (Batch 1)',
+      meta: 'American Drill & Bordir Emas • Pre-Order',
       art: 'ember',
-      href: '#projects',
-    }),
-    findProject('Branding', {
-      name: 'Digital Branding Studio',
-      meta: 'Identitas Visual & Tipografi',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20tertarik%20dengan%20Work%20Jacket%20TI%20MAKSUNIT`,
+    },
+    {
+      name: 'Workshirt SIB & Tek. Kimia',
+      meta: 'Kemeja Bordir Kustom Komunitas Kampus',
       art: 'dusk',
-      href: '#projects',
-    }),
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20ingin%20konsultasi%20pembuatan%20Workshirt%20Kustom%20MAKSUNIT`,
+    },
+    {
+      name: 'Kaos Ranting Wonosari',
+      meta: 'Cotton Combed 30s & Sablon Plastisol',
+      art: 'verdant',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20tertarik%20dengan%20Kaos%20Ranting%20Wonosari%20MAKSUNIT`,
+    },
+  ];
+
+  // 2. Folder 2: Jasa & Rate Card Freelance (Konsultasi Layanan Klien)
+  const freelanceFiles: FolderFile[] = [
+    {
+      name: 'Web & Landing Page Laravel',
+      meta: 'TALL Stack, Full-Stack, Cepat & Responsif',
+      art: 'glacier',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20ingin%20konsultasi%20proyek%20Website/Landing%20Page%20Laravel`,
+    },
+    {
+      name: 'UI/UX Design & Audit Figma',
+      meta: 'Design System, Wireframe & SUS Usability',
+      art: 'aurora',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20ingin%20konsultasi%20desain%20UI/UX%20dan%20Audit%20Figma`,
+    },
+    {
+      name: 'Graphic & Apparel Branding',
+      meta: 'Desain Poster, Identitas Merek & Merchandise',
+      art: 'ember',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20ingin%20konsultasi%20jasa%20Desain%20Grafis%20dan%20Apparel%20Branding`,
+    },
+  ];
+
+  // 3. Folder 3: Berkas HRD & Riset UX (Kredensial Profesional & Rekrutmen)
+  const cvHref = profile?.cv_file_path
+    ? `/storage/${profile.cv_file_path}`
+    : `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20HRD/Rekruter,%20bolehkah%20saya%20meminta%20berkas%20Curriculum%20Vitae%20(CV)%20terbaru?`;
+
+  const hrdFiles: FolderFile[] = [
+    {
+      name: 'Curriculum Vitae (PDF)',
+      meta: 'Profil Karir, Pengalaman & Kontak Terkini',
+      art: 'glacier',
+      href: cvHref,
+    },
+    {
+      name: 'Dokumen Riset SUS SIAKAD',
+      meta: 'Studi Kasus Usability Polinema (N=30)',
+      art: 'aurora',
+      href: `https://wa.me/${whatsappNumber}?text=Halo%20Alfi,%20saya%20tertarik%20membaca/meninjau%20Dokumen%20Lengkap%20Riset%20SUS%20SIAKAD%20Polinema`,
+    },
+    {
+      name: 'Sertifikat PKL & HMTI',
+      meta: 'Arsip Pengalaman & Sertifikasi Industri',
+      art: 'dusk',
+      href: '#certificates',
+    },
   ];
 
   return (
@@ -96,63 +109,66 @@ export default function PortfolioFoldersShowcase({ projects = [] }: PortfolioFol
       {/* Background Decorative Mesh & Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[28rem] bg-linear-to-r from-blue-300/15 via-indigo-200/15 to-sky-300/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      {/* Header Section (Matching White & Blue Editorial Tone) */}
+      {/* Header Section (Clear Commercial & Career Purpose) */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-          <span>Arsip Digital & Etalase Interaktif</span>
+          <span>Sentra Bisnis, Katalog Apparel & Berkas Karir</span>
         </div>
         <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
-          Etalase Kaca <span className="blue-gradient-text">Arsip Portofolio</span>
+          Sentra Bisnis & <span className="blue-gradient-text">Arsip Profesional</span>
         </h2>
         <p className="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
-          Sentuh dan jelajahi berkas proyek melalui tumpukan map kaca 3D interaktif. Klik folder untuk membentangkan dokumen dan memeriksa detail rekayasa maupun visual.
+          Sentuh dan bentangkan map kaca untuk mengakses katalog pakaian MAKSUNIT, paket konsultasi freelance (Web, UI/UX, Graphic Design) langsung ke WhatsApp, serta berkas kredensial resmi untuk keperluan rekrutmen.
         </p>
       </div>
 
       {/* 3 Glass Folder Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8 justify-items-center items-end max-w-6xl mx-auto">
-        {/* Folder 1 */}
-        <div className="flex flex-col items-center">
+        {/* Folder 1: Apparel Catalog */}
+        <div className="flex flex-col items-center w-full">
           <GlassFolder
-            label="Web & Mobile Engineering"
-            meta="3 Dokumen Proyek"
+            label="Katalog Apparel MAKSUNIT"
+            meta="3 Lini Apparel • Order via WA/IG"
             tone="light"
-            art="glacier"
+            art="ember"
             seed={101}
-            files={webFiles}
-            action="more"
+            files={apparelFiles}
+            action="none"
             labelPlacement="bottom-left"
+            width={320}
             appearDelay={0}
           />
         </div>
 
-        {/* Folder 2 */}
-        <div className="flex flex-col items-center">
+        {/* Folder 2: Freelance Services */}
+        <div className="flex flex-col items-center w-full">
           <GlassFolder
-            label="UI/UX & Research"
-            meta="2 Berkas Riset & Desain"
+            label="Jasa & Rate Card Freelance"
+            meta="3 Layanan • Konsultasi Proyek WA"
             tone="light"
-            art="aurora"
+            art="glacier"
             seed={202}
-            files={uiuxFiles}
-            action="more"
+            files={freelanceFiles}
+            action="none"
             labelPlacement="bottom-left"
+            width={320}
             appearDelay={150}
           />
         </div>
 
-        {/* Folder 3 */}
-        <div className="flex flex-col items-center">
+        {/* Folder 3: HRD & Academic Files */}
+        <div className="flex flex-col items-center w-full">
           <GlassFolder
-            label="MAKSUNIT & Branding"
-            meta="2 Seri Apparel & Kreatif"
+            label="Berkas HRD & Riset UX"
+            meta="3 Dokumen Kredensial • Download/Preview"
             tone="light"
-            art="ember"
+            art="dusk"
             seed={303}
-            files={brandFiles}
-            action="more"
+            files={hrdFiles}
+            action="none"
             labelPlacement="bottom-left"
+            width={320}
             appearDelay={300}
           />
         </div>
@@ -160,4 +176,3 @@ export default function PortfolioFoldersShowcase({ projects = [] }: PortfolioFol
     </section>
   );
 }
-

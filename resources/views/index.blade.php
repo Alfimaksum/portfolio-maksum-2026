@@ -30,9 +30,9 @@
             @include('guest.features.certificates.index')
         </div>
 
-        <!-- Interactive React Glass Folder Showcase -->
-        <div class="reveal-on-scroll" id="archive-folders">
-            <div id="portfolio-folders-root" data-projects='@json($projects)'></div>
+        <!-- Sentra Bisnis, Katalog Produk & Berkas Karir Feature -->
+        <div class="reveal-on-scroll" id="business-hub">
+            <div id="portfolio-folders-root" data-projects='@json($projects)' data-profile='@json($profile)'></div>
         </div>
 
         <!-- Contact & Discussion Feature -->

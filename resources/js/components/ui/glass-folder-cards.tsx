@@ -913,7 +913,13 @@ export function GlassFolder({
               return (
                 <div key={id} role="listitem" className="gf-sheet-slot">
                   {file.href ? (
-                    <a {...common} href={file.href} onClick={() => onFileSelect?.(file, start + v)}>
+                    <a
+                      {...common}
+                      href={file.href}
+                      target={file.href.startsWith('http') ? '_blank' : undefined}
+                      rel={file.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      onClick={() => onFileSelect?.(file, start + v)}
+                    >
                       {inner}
                     </a>
                   ) : (
@@ -1398,7 +1404,7 @@ canvas.gf-sheet-art[data-ready] {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-width: 200px;
+  max-width: calc(100% - 48px);
   pointer-events: none;
   color: var(--gf-ink);
 }
