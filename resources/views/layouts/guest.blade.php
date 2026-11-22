@@ -13,36 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS (CDN with modern light blue agency theme) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Space Grotesk"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
     @viteReactRefresh
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -183,9 +153,16 @@
 
     <!-- Floating Quick-Action Dock & Back-to-Top (Product Landing Page Feature) -->
     <div 
-        x-data="{ showDock: false }" 
-        @scroll.window="showDock = (window.pageYOffset > 350)"
-        x-show="showDock"
+        x-data="{ 
+            showDock: false, 
+            isNearBottom: false,
+            checkPosition() {
+                this.showDock = (window.pageYOffset > 350);
+                this.isNearBottom = (window.innerHeight + window.pageYOffset >= document.body.offsetHeight - 480);
+            }
+        }" 
+        @scroll.window="checkPosition()"
+        x-show="showDock && !isNearBottom"
         x-cloak
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0 translate-y-8 scale-90"

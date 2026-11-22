@@ -167,7 +167,8 @@
                     x-transition:leave="transition ease-in duration-200"
                     x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-95"
-                    class="{{ $spanClass }} flex flex-col"
+                    class="flex flex-col transition-all duration-300"
+                    :class="(activeFilter === 'UI/UX Design') ? 'col-span-12 lg:col-span-10 lg:col-start-2' : '{{ $spanClass }}'"
                 >
                     @include('sections.projects.project-card', [
                         'project' => $project,
