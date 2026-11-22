@@ -1,58 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌟 Portofolio Profesional & Sentra Bisnis Digital — Achmad Alfi Maksum
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **Platform Portofolio Berstandar Industri & Panel CMS Terintegrasi**  
+> Dibangun dengan **Laravel 13**, **Tailwind CSS v4**, **React 19**, **TypeScript**, **Filament v3**, dan **Alpine.js**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Gambaran Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Repositori ini memuat kode sumber situs web portofolio personal dan sentra bisnis digital milik **Achmad Alfi Maksum** (Mahasiswa D-IV Sistem Informasi Bisnis, Politeknik Negeri Malang). Dirancang dengan estetika *White & Blue Glassmorphism*, situs ini menggabungkan performa server-side rendering Laravel dengan interaktivitas micro-interactions React 19 dan Alpine.js.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Fitur Utama:
+1. **Dynamic Glass Pill Navbar**:
+   - Berbentuk kapsul melayang (*floating pill*) dengan material kaca buram (*glassmorphic blur*).
+   - Animasi otomatis menyusut (*scroll collapse*) menjadi ikon monogram `[ A ]` saat halaman di-scroll ke bawah.
+   - Melebar kembali (*spring expand*) dengan kurva fisika halus saat kursor mengarah padanya (*hover*) atau saat disentuh di perangkat mobile.
+2. **Sentra Bisnis & Arsip Profesional (React 3D Glass Folders)**:
+   - Folder kaca 3D interaktif yang menyajikan 3 lini bisnis nyata:
+     - **Folder 1**: *Katalog Apparel MAKSUNIT* (Pemesanan Work Jacket TI Batch 1, Workshirt SIB, Kaos Ranting Wonosari via WhatsApp/Instagram).
+     - **Folder 2**: *Jasa & Rate Card Freelance* (Konsultasi Pembuatan Website Laravel & Audit UI/UX Figma).
+     - **Folder 3**: *Berkas HRD & Riset UX* (Akses unduhan CV Resmi, Transkrip Akademik, dan Laporan Evaluasi SIAKAD).
+3. **Etalase Toolkit Keahlian (React Icon Folders)**:
+   - Saku folder aplikasi interaktif dengan animasi logo menyembul keluar saat hover.
+   - Dilengkapi logo SVG resmi (*Simple Icons*) dan pemisahan tegas antara keahlian *Web Development*, *Mobile Development*, *UI/UX & Desain*, *Database & Data*, *Jaringan*, serta *Soft Skills*.
+4. **Showcase Proyek Asimetris (Bento Grid Layout)**:
+   - Menampilkan proyek unggulan (*Spotlight Project*) serta kartu proyek asimetris dinamis.
+   - Sistem filter kategori seketika (*real-time filter*) berbasis Alpine.js dan modal lightbox detail proyek beranimasi halus.
+5. **Linimasa Perjalanan Akademik & Organisasi**:
+   - Tab filter rekam jejak formal di SMK Telkom Malang, D-IV Sistem Informasi Bisnis Polinema, serta kepengurusan HMTI.
+6. **Panel Administrasi CMS Penuh (Filament v3)**:
+   - Dashboard pengelolaan konten di `/admin` untuk memodifikasi biodata, proyek, keahlian, riwayat, dan membaca pesan kontak tanpa menyentuh kode.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📁 Peta Arsitektur Direktori Proyek
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Seluruh folder utama di dalam proyek ini telah dilengkapi dengan dokumentasi arsitektur spesifik:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+portfolio-maksum-project-2026/
+├── 📄 README.md                     # Panduan utama proyek (Dokumen ini)
+├── 📁 app/                          # Logika bisnis backend, Model Eloquent, & CMS Filament
+│   └── 📄 README.md                 # ➔ Buka app/README.md
+├── 📁 bootstrap/                    # File inisialisasi framework Laravel
+├── 📁 config/                       # File konfigurasi global Laravel
+├── 📁 database/                     # Migrasi skema database, data seeders, & factories
+│   └── 📄 README.md                 # ➔ Buka database/README.md
+├── 📁 docs/                         # Pusat dokumentasi spesifikasi desain UI/UX
+│   └── 📄 README.md                 # ➔ Buka docs/README.md
+├── 📁 public/                       # Aset publik terkompilasi, gambar, & entrypoint HTTP
+├── 📁 resources/                    # Template Blade, styling Tailwind CSS, & komponen React
+│   └── 📄 README.md                 # ➔ Buka resources/README.md
+├── 📁 routes/                       # Definisi perutean web publik & konsol CLI
+│   └── 📄 README.md                 # ➔ Buka routes/README.md
+└── 📁 tests/                        # Rangkaian pengujian E2E (Playwright) & PHPUnit
+    └── 📄 README.md                 # ➔ Buka tests/README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🛠️ Tumpukan Teknologi (*Technology Stack*)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Layer / Kategori | Teknologi yang Digunakan |
+| :--- | :--- |
+| **Backend Framework** | Laravel 13 (PHP 8.2+) |
+| **Admin Panel / CMS** | Filament v3 (Livewire 3) |
+| **Frontend Styling** | Tailwind CSS v4 (`@theme` design tokens) |
+| **Interactive Widgets** | React 19, TypeScript, Lucide React, Simple Icons, Framer Motion |
+| **Client Scripting** | Alpine.js v3 (dengan Plugin Intersect) |
+| **Asset Bundler** | Vite 8 + `@vitejs/plugin-react` |
+| **Database Engine** | SQLite (Pengembangan) / PostgreSQL / MySQL |
+| **End-to-End Testing** | Playwright (Headless Chromium) |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## ⚙️ Panduan Instalasi & Menjalankan Proyek
 
-## Security Vulnerabilities
+### 1. Prasyarat Sistem
+- **PHP** >= 8.2 (dengan ekstensi `pdo_sqlite`, `curl`, `mbstring`, `fileinfo`)
+- **Composer** >= 2.x
+- **Node.js** >= 20.x & **NPM** >= 10.x
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2. Kloning Repositori & Instalasi Dependensi
+```bash
+# Kloning repositori GitHub
+git clone https://github.com/Alfimaksum/portfolio-maksum-2026.git
+cd portfolio-maksum-project-2026
 
-## License
+# Install dependensi PHP (Composer)
+composer install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Install dependensi JavaScript (NPM)
+npm install
+```
+
+### 3. Konfigurasi Lingkungan (`.env`)
+```bash
+# Salin file konfigurasi lingkungan
+cp .env.example .env
+
+# Generate Application Key
+php artisan key:generate
+```
+
+### 4. Migrasi & Seeder Database
+```bash
+# Buat file database SQLite (jika belum ada)
+touch database/database.sqlite
+
+# Jalankan migrasi dan seeder data awal
+php artisan migrate:fresh --seed
+```
+
+### 5. Kompilasi Aset Frontend & Menjalankan Server
+```bash
+# Kompilasi aset frontend produksi dengan Vite
+npm run build
+
+# Menjalankan server lokal Laravel
+php artisan serve
+```
+
+Aplikasi sekarang dapat diakses melalui browser di:
+- **Halaman Portofolio Publik**: `http://127.0.0.1:8000`
+- **Panel Admin Filament**: `http://127.0.0.1:8000/admin`
+
+---
+
+## 🧪 Pengujian Otomatis (*Automated Tests*)
+
+### Menjalankan Pengujian E2E Browser (Playwright)
+*Pastikan server `php artisan serve` sedang aktif:*
+```bash
+# Menguji filter proyek & modal lightbox
+node tests/e2e/test_filters.mjs
+
+# Menguji hidrasi komponen React 3D GlassFolder
+node tests/e2e/test_react_folders.mjs
+```
+
+### Menjalankan Pengujian PHPUnit Backend
+```bash
+php artisan test
+```
+
+---
+
+## 👤 Pengembang
+
+**Achmad Alfi Maksum**  
+- **Peran**: Full-Stack Web Developer, UI/UX Specialist & Graphic Designer  
+- **Almamater**: D-IV Sistem Informasi Bisnis, Politeknik Negeri Malang  
+- **Email**: [alpimaksum788@gmail.com](mailto:alpimaksum788@gmail.com)  
+- **GitHub**: [github.com/Alfimaksum](https://github.com/Alfimaksum)  
+
+---
+
+## 📄 Lisensi
+Hak Cipta © 2026 Achmad Alfi Maksum. Seluruh hak cipta dilindungi undang-undang.
