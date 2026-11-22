@@ -90,3 +90,4 @@ Semua model mengimplementasikan proteksi `$fillable` atau `$guarded` dan casting
 
 - **`AppServiceProvider.php`**: Mengonfigurasi skema database default string length, observer, dan konfigurasi HTTPS pada environment produksi.
 - **`Filament/AdminPanelProvider.php`**: Mengonfigurasi ID panel admin, prefix path `/admin`, middleware autentikasi, warna tema aksen biru (*brand blue*), serta registrasi plugin dan widget dashboard.
+

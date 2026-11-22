@@ -72,3 +72,4 @@ php artisan route:list
 # Memfilter rute web saja
 php artisan route:list --path="/"
 ```
+

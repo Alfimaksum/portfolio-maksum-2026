@@ -110,3 +110,4 @@ php artisan migrate:fresh --seed
 # Menjalankan seeder portofolio secara spesifik
 php artisan db:seed --class=PortfolioDataSeeder
 ```
+
