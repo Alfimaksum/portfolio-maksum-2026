@@ -56,7 +56,7 @@
     <!-- Alpine.js Timeline Tab System Container -->
     <div x-data="{ activePhase: 'all' }" class="max-w-4xl mx-auto">
         <!-- Tab Pills Partial -->
-        @include('guest.features.journey.phase-tab', ['phases' => $dbPhases])
+        @include('sections.journey.phase-tab', ['phases' => $dbPhases])
 
         <!-- Vertical Timeline Path -->
         <div class="relative pl-6 sm:pl-8 border-l-2 border-blue-200/80 space-y-8 sm:space-y-10 my-6">

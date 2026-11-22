@@ -139,7 +139,7 @@
             x-transition:leave-end="opacity-0 translate-y-4"
             class="mb-12"
         >
-            @include('guest.features.projects.spotlight', ['project' => $featuredProject])
+            @include('sections.projects.spotlight', ['project' => $featuredProject])
         </div>
     @endif
 
@@ -169,7 +169,7 @@
                     x-transition:leave-end="opacity-0 scale-95"
                     class="{{ $spanClass }} flex flex-col"
                 >
-                    @include('guest.features.projects.project-card', [
+                    @include('sections.projects.project-card', [
                         'project' => $project,
                         'indexNumber' => $projectIndex,
                         'isWide' => $isWide,

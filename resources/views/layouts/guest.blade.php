@@ -138,8 +138,8 @@
         <div class="absolute bottom-10 left-10 w-[36rem] h-[36rem] bg-linear-to-tr bg-gradient-to-tr from-sky-400/10 via-blue-100/20 to-transparent rounded-full blur-3xl animate-orb-c"></div>
     </div>
 
-    <!-- Sticky Navigation -->
-    @include('guest.layouts.navbar')
+    <!-- Sticky Navigation (Floating Pill Capsule) -->
+    @include('layouts.partials.navbar')
 
     <!-- Toast Notification Container -->
     <div 
@@ -179,7 +179,7 @@
     </main>
 
     <!-- Footer -->
-    @include('guest.layouts.footer')
+    @include('layouts.partials.footer')
 
     <!-- Floating Quick-Action Dock & Back-to-Top (Product Landing Page Feature) -->
     <div 

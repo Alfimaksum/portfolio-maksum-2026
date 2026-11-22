@@ -10,14 +10,21 @@ async function testReactFolders() {
   page.on('console', msg => console.log('BROWSER CONSOLE:', msg.text()));
   page.on('pageerror', err => console.error('BROWSER ERROR:', err));
 
-  await page.goto('http://127.0.0.1:8000', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.goto('http://127.0.0.1:8000', { waitUntil: 'networkidle', timeout: 30000 });
 
-  // Tunggu container #portfolio-folders-root
-  await page.waitForSelector('#portfolio-folders-root', { timeout: 10000 });
-  console.log('Container #portfolio-folders-root ditemukan.');
+  // Tunggu container #portfolio-folders-root ada di DOM
+  await page.waitForSelector('#portfolio-folders-root', { state: 'attached', timeout: 10000 });
+  console.log('Container #portfolio-folders-root ditemukan di DOM.');
+
+  // Scroll ke elemen agar terlihat
+  await page.evaluate(() => {
+    const el = document.getElementById('portfolio-folders-root');
+    if (el) el.scrollIntoView();
+  });
+  await page.waitForTimeout(1000);
 
   // Tunggu elemen folder muncul di dalam root
-  await page.waitForSelector('#portfolio-folders-root .gf-root', { timeout: 10000 });
+  await page.waitForSelector('#portfolio-folders-root .gf-root', { state: 'attached', timeout: 10000 });
   const folders = await page.$$('#portfolio-folders-root .gf-root');
   console.log(`Jumlah GlassFolder yang berhasil di-render: ${folders.length}`);
 

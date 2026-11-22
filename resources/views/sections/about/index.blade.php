@@ -22,7 +22,7 @@
             </div>
 
             <!-- Stats Counter Partial (Bento Micro Stats) -->
-            @include('guest.features.about.stats-counter')
+            @include('sections.about.stats-counter')
         </div>
     </div>
 </section>

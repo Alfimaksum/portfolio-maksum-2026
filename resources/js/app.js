@@ -1,12 +1,11 @@
-import { initPortfolioFolders, initSkillsIconFolders } from './mount-folders';
+import { initReactComponents } from './bootstrap';
 
-function initAllReactComponents() {
-  initPortfolioFolders();
-  initSkillsIconFolders();
-}
-
+/**
+ * Main Frontend Application Entry Point
+ * Inisialisasi komponen interaktif React dan micro-interactions
+ */
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initAllReactComponents);
+  document.addEventListener('DOMContentLoaded', initReactComponents);
 } else {
-  initAllReactComponents();
+  initReactComponents();
 }

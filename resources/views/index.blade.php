@@ -2,43 +2,42 @@
 
 @section('content')
     <div class="space-y-12 md:space-y-20">
-        <!-- Hero Feature (Interactive Landing Page Entry) -->
-        @include('guest.features.hero.index')
+        <!-- Hero Section (Interactive Landing Page Entry) -->
+        @include('sections.hero.index')
 
-        <!-- About Narrative Feature -->
+        <!-- About Narrative Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.about.index')
+            @include('sections.about.index')
         </div>
 
-        <!-- Skills Engineering Arsenal Feature -->
+        <!-- Skills Engineering Arsenal Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.skills.index')
+            @include('sections.skills.index')
         </div>
 
-        <!-- Featured Projects Showcase Feature -->
+        <!-- Featured Projects Showcase Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.projects.index')
+            @include('sections.projects.index')
         </div>
 
-        <!-- Journey & Academic Milestones Feature -->
+        <!-- Journey & Academic Milestones Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.journey.index')
+            @include('sections.journey.index')
         </div>
 
-        <!-- Verified Certificates Feature -->
+        <!-- Verified Certificates Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.certificates.index')
+            @include('sections.certificates.index')
         </div>
 
-        <!-- Sentra Bisnis, Katalog Produk & Berkas Karir Feature -->
+        <!-- Sentra Bisnis, Katalog Produk & Berkas Karir Section -->
         <div class="reveal-on-scroll" id="business-hub">
             <div id="portfolio-folders-root" data-projects='@json($projects)' data-profile='@json($profile)'></div>
         </div>
 
-        <!-- Contact & Discussion Feature -->
+        <!-- Contact & Discussion Section -->
         <div class="reveal-on-scroll">
-            @include('guest.features.contact.index')
+            @include('sections.contact.index')
         </div>
     </div>
 @endsection
-

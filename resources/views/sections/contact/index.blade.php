@@ -18,12 +18,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 max-w-5xl mx-auto items-start">
         <!-- Direct Channels (5 cols) -->
         <div class="lg:col-span-5">
-            @include('guest.features.contact.social-info')
+            @include('sections.contact.social-info')
         </div>
 
         <!-- Dispatch Form (7 cols) -->
         <div class="lg:col-span-7">
-            @include('guest.features.contact.form')
+            @include('sections.contact.form')
         </div>
     </div>
 </section>
