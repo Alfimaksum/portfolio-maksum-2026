@@ -131,7 +131,7 @@
                 </svg>
             </div>
             <div class="flex-1">
-                <p class="text-xs font-mono uppercase text-blue-600 tracking-wider font-semibold">Pesan Berhasil Terkirim</p>
+                <p class="text-xs uppercase text-blue-600 tracking-wider font-bold">Pesan Berhasil Terkirim</p>
                 <p class="text-sm text-slate-700 mt-0.5 leading-snug">{{ session('success') }}</p>
             </div>
             <button @click="show = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors" aria-label="Tutup Notifikasi">

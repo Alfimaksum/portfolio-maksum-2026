@@ -9,18 +9,15 @@
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <!-- Editorial Content Column (7 cols) -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <!-- Availability Pill with High-End Glass Effect -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-blue-200/80 text-blue-700 text-xs sm:text-sm font-mono tracking-tight shadow-sm shadow-blue-500/5">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
-                </span>
-                <span class="font-semibold">Terbuka untuk Kolaborasi & Proyek Digital</span>
+            <!-- Modern Human Status Indicator (Minimalist & Clean) -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50/90 border border-emerald-200/70 text-emerald-800 text-xs sm:text-sm font-medium shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>Tersedia untuk proyek baru & kolaborasi</span>
             </div>
 
-            <!-- Greeting Label -->
-            <p class="text-xs sm:text-sm font-mono font-bold tracking-widest text-blue-600 uppercase">
-                // Halo, Selamat Datang
+            <!-- Greeting Narrative -->
+            <p class="text-xs sm:text-sm font-semibold tracking-wide text-blue-600 uppercase">
+                Halo, perkenalkan saya
             </p>
 
             <!-- Main High-Impact Editorial Heading (Bold & Tight Tracking) -->
@@ -109,7 +106,7 @@
                     <button 
                         @click="navigator.clipboard.writeText(email); copied = true; setTimeout(() => copied = false, 2500)"
                         type="button"
-                        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 shadow-sm border"
+                        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 shadow-sm border"
                         :class="copied ? 'bg-emerald-50 text-emerald-700 border-emerald-300 ring-2 ring-emerald-400/30' : 'bg-white/85 backdrop-blur-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 border-slate-200 hover:border-blue-300 hover:-translate-y-0.5'"
                         aria-label="Salin Alamat Email"
                     >
@@ -196,8 +193,8 @@
 
                 <!-- Floating Top-Right Academic/Specialist Pill Badge -->
                 <div class="absolute -top-4 -right-2 sm:-top-5 sm:-right-3 z-30 bg-white/95 backdrop-blur-xl border border-blue-200/80 px-3.5 py-1.5 rounded-full shadow-lg shadow-blue-500/10 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-                    <span class="text-xs font-mono font-bold text-slate-800">D-IV SIB • 2024</span>
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    <span class="text-xs font-semibold text-slate-800">D-IV SIB • 2024</span>
                 </div>
 
                 <!-- Main Glass Display Card (Controlled by Mini-Tabs) -->
@@ -219,81 +216,72 @@
                                     {{ strtoupper(substr($profile->name ?? 'AM', 0, 2)) }}
                                 </div>
                                 <p class="font-display font-bold text-slate-900 text-lg">{{ $profile->name ?? 'Achmad Alfi Maksum' }}</p>
-                                <span class="text-xs text-blue-600 font-mono mt-0.5 font-semibold">TALL Stack & UI/UX Specialist</span>
+                                <span class="text-xs text-blue-600 mt-0.5 font-semibold">TALL Stack & UI/UX Specialist</span>
                                 <div class="mt-3 flex gap-1.5 flex-wrap justify-center">
-                                    <span class="px-2 py-0.5 text-[10px] font-mono font-semibold bg-white rounded-md text-blue-700 border border-blue-200 shadow-xs">Laravel 13</span>
-                                    <span class="px-2 py-0.5 text-[10px] font-mono font-semibold bg-white rounded-md text-blue-700 border border-blue-200 shadow-xs">Flutter</span>
-                                    <span class="px-2 py-0.5 text-[10px] font-mono font-semibold bg-white rounded-md text-blue-700 border border-blue-200 shadow-xs">PostgreSQL</span>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-medium bg-white rounded-md text-blue-700 border border-blue-200 shadow-2xs">Laravel 13</span>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-medium bg-white rounded-md text-blue-700 border border-blue-200 shadow-2xs">Flutter</span>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-medium bg-white rounded-md text-blue-700 border border-blue-200 shadow-2xs">PostgreSQL</span>
                                 </div>
                             </div>
                         @endif
                     </div>
 
-                    <!-- Tab 2: Interactive Tech Stack Overview Screen (Light Glassmorphic) -->
+                    <!-- Tab 2: Interactive Tech Stack Overview Screen (Human-Crafted Competencies) -->
                     <div x-show="activeCardTab === 'tech'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="w-full h-full rounded-3xl bg-white/90 backdrop-blur-2xl text-slate-800 p-4 sm:p-5 flex flex-col justify-between border border-blue-100/80 shadow-inner">
                         <div class="flex items-center justify-between border-b border-blue-100 pb-2">
-                            <span class="text-xs font-mono text-blue-600 font-bold uppercase tracking-wider">// ARSENAL TEKNOLOGI</span>
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
-                            </span>
+                            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Stack Rekayasa</span>
+                            <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">Core Stack</span>
                         </div>
-                        <div class="space-y-2.5 text-left py-1">
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold mb-1 text-slate-700">
-                                    <span>TALL Stack (Laravel, Livewire, Tailwind)</span>
-                                    <span class="text-blue-600 font-mono font-bold">95%</span>
+                        <div class="space-y-2 text-left py-1 text-xs">
+                            <div class="p-2 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900 text-xs">Laravel & Livewire</p>
+                                    <p class="text-[11px] text-slate-500">Arsitektur Web & RESTful API</p>
                                 </div>
-                                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden border border-slate-200/50">
-                                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full rounded-full" style="width: 95%"></div>
-                                </div>
+                                <span class="text-blue-700 font-semibold text-[10px] bg-white px-2 py-0.5 rounded-md border border-blue-100 shadow-2xs">Fullstack</span>
                             </div>
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold mb-1 text-slate-700">
-                                    <span>Flutter & Dart (Mobile Frontend)</span>
-                                    <span class="text-sky-600 font-mono font-bold">88%</span>
+                            <div class="p-2 rounded-xl bg-sky-50/70 border border-sky-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900 text-xs">Flutter & Dart</p>
+                                    <p class="text-[11px] text-slate-500">Aplikasi Mobile Multi-Platform</p>
                                 </div>
-                                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden border border-slate-200/50">
-                                    <div class="bg-gradient-to-r from-sky-500 to-blue-600 h-full rounded-full" style="width: 88%"></div>
-                                </div>
+                                <span class="text-sky-700 font-semibold text-[10px] bg-white px-2 py-0.5 rounded-md border border-sky-100 shadow-2xs">Mobile</span>
                             </div>
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold mb-1 text-slate-700">
-                                    <span>PostgreSQL 15 & Database Architecture</span>
-                                    <span class="text-indigo-600 font-mono font-bold">90%</span>
+                            <div class="p-2 rounded-xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900 text-xs">PostgreSQL & Tailwind</p>
+                                    <p class="text-[11px] text-slate-500">Relational DB & Modern Styling</p>
                                 </div>
-                                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden border border-slate-200/50">
-                                    <div class="bg-gradient-to-r from-indigo-500 to-blue-600 h-full rounded-full" style="width: 90%"></div>
-                                </div>
+                                <span class="text-indigo-700 font-semibold text-[10px] bg-white px-2 py-0.5 rounded-md border border-indigo-100 shadow-2xs">Data & UI</span>
                             </div>
                         </div>
-                        <p class="text-[11px] font-mono text-blue-700 font-medium text-center bg-blue-50/80 rounded-xl py-1 px-2 border border-blue-100">
-                            Environment: Windows + VS Code + PostgreSQL 15
+                        <p class="text-[11px] font-medium text-slate-600 text-center bg-slate-50 rounded-xl py-1 px-2 border border-slate-200/80">
+                            Fokus: Performa tinggi, kode bersih & arsitektur skalabel
                         </p>
                     </div>
 
                     <!-- Tab 3: Design Craft Overview Screen (Light Glassmorphic) -->
                     <div x-show="activeCardTab === 'craft'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="w-full h-full rounded-3xl bg-white/90 backdrop-blur-2xl text-slate-800 p-4 sm:p-5 flex flex-col justify-between border border-blue-100/80 shadow-inner">
                         <div class="flex items-center justify-between border-b border-blue-100 pb-2">
-                            <span class="text-xs font-mono text-blue-600 font-bold uppercase tracking-wider">// CRAFT & VISUAL</span>
+                            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Desain & Kreatif</span>
                             <span class="text-sm">🎨</span>
                         </div>
                         <div class="space-y-2 text-left py-1 text-xs">
                             <div class="p-2 rounded-xl bg-blue-50/80 border border-blue-100 flex items-center justify-between">
                                 <span class="font-bold text-slate-800">Figma UI/UX & SUS</span>
-                                <span class="text-blue-600 font-mono text-[11px] font-semibold">Riset & Prototipe</span>
+                                <span class="text-blue-600 font-semibold text-[11px]">Riset & Prototipe</span>
                             </div>
                             <div class="p-2 rounded-xl bg-sky-50/80 border border-sky-100 flex items-center justify-between">
                                 <span class="font-bold text-slate-800">Photoshop & CorelDRAW</span>
-                                <span class="text-sky-700 font-mono text-[11px] font-semibold">Branding Visual</span>
+                                <span class="text-sky-700 font-semibold text-[11px]">Branding Visual</span>
                             </div>
                             <div class="p-2 rounded-xl bg-indigo-50/80 border border-indigo-100 flex items-center justify-between">
                                 <span class="font-bold text-slate-800">MAKSUNIT Apparel</span>
-                                <span class="text-indigo-700 font-mono text-[11px] font-semibold">Founder & Designer</span>
+                                <span class="text-indigo-700 font-semibold text-[11px]">Founder & Designer</span>
                             </div>
                         </div>
-                        <p class="text-[11px] font-mono text-blue-700 font-medium text-center bg-blue-50/80 rounded-xl py-1 px-2 border border-blue-100">
-                            Presisi Estetika Pixel & Manufaktur Fashion
+                        <p class="text-[11px] font-medium text-blue-700 text-center bg-blue-50/80 rounded-xl py-1 px-2 border border-blue-100">
+                            Presisi estetika visual & manufaktur fashion apparel
                         </p>
                     </div>
                 </div>
@@ -302,7 +290,7 @@
                 <div class="absolute -bottom-4 -left-2 sm:-bottom-5 sm:-left-3 z-30 bg-white/90 backdrop-blur-xl border border-white/90 px-4 py-2.5 rounded-2xl shadow-xl shadow-slate-300/40 flex items-center gap-3">
                     <span class="text-2xl">🎓</span>
                     <div>
-                        <p class="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-wider">Polinema</p>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Polinema</p>
                         <p class="text-xs sm:text-sm font-bold text-blue-700">D-IV Sist. Info Bisnis</p>
                     </div>
                 </div>

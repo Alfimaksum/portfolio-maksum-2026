@@ -6,9 +6,8 @@
 
         <div class="relative z-10 max-w-4xl">
             <!-- Section Kicker Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                <span>Tentang Saya & Filosofi Rekayasa</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4">
+                <span>Tentang Saya & Rekayasa Sistem</span>
             </div>
 
             <!-- Heading -->

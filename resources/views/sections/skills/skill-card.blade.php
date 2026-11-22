@@ -43,7 +43,7 @@
                         {{ $category }}
                     </h3>
                 </div>
-                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
                     {{ count($skills) }} alat
                 </span>
             </div>

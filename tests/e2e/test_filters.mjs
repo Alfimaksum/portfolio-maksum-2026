@@ -74,8 +74,8 @@ async function testFilters() {
     const closeBtn = await page.$('button[aria-label="Tutup Jendela Detail"]');
     if (closeBtn) {
       await closeBtn.click();
-      await page.waitForTimeout(400);
-      const isModalClosed = await page.$eval('div[x-show="selectedProject !== null"]', el =>
+      await page.waitForTimeout(600);
+      const isModalClosed = await page.$eval('div.fixed.inset-0.z-50', el =>
         window.getComputedStyle(el).display === 'none'
       );
       console.log('Status Modal Tertutup:', isModalClosed);

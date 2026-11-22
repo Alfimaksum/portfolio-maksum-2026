@@ -25,7 +25,7 @@
             </div>
 
             <!-- Copyright & Admin Access -->
-            <div class="flex items-center gap-4 text-xs font-mono text-slate-500 text-center md:text-right">
+            <div class="flex items-center gap-4 text-xs text-slate-500 text-center md:text-right">
                 <span>&copy; {{ date('Y') }} {{ $profile->name ?? 'Achmad Alfi Maksum' }}. Hak cipta dilindungi.</span>
                 <span class="text-slate-300">•</span>
                 <a href="{{ url('/admin') }}" class="text-slate-500 hover:text-blue-600 transition duration-200 flex items-center gap-1 font-sans">

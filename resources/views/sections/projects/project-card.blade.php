@@ -27,8 +27,8 @@
             <!-- Top Bento Header Row (Index Number & Category Tag) -->
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-blue-600/90 tracking-widest uppercase">
-                        // {{ $indexNumber }}
+                    <span class="text-xs font-bold text-blue-600/90 tracking-wider">
+                        KARYA {{ $indexNumber }}
                     </span>
                     @if($project->is_featured)
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white flex items-center gap-1 shadow-sm">
@@ -36,7 +36,7 @@
                         </span>
                     @endif
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
                     {{ $project->category }}
                 </span>
             </div>
@@ -57,7 +57,7 @@
                     <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-blue-50 via-sky-50 to-indigo-50 p-6 text-center">
                         <span class="text-4xl mb-2">🎨</span>
                         <span class="font-display font-bold text-lg text-slate-800">{{ $project->title }}</span>
-                        <span class="text-xs text-blue-600 font-mono mt-1 font-semibold">{{ $project->category }}</span>
+                        <span class="text-xs text-blue-600 mt-1 font-semibold">{{ $project->category }}</span>
                     </div>
                 @endif
             </div>
@@ -65,7 +65,7 @@
             <!-- Bento Mini Gallery Strip (Inspired by Inspirasi 1, 4, 6) -->
             @if(count($galleryImages) > 0)
                 <div class="space-y-2">
-                    <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold">
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-500 font-bold">
                         <span>Galeri Karya Terlampir</span>
                         <span class="text-blue-600 font-semibold">{{ count($galleryImages) }} foto</span>
                     </div>
@@ -85,7 +85,7 @@
 
             <!-- Body Description & Role -->
             <div class="space-y-2">
-                <p class="text-xs font-mono text-blue-600 font-bold tracking-tight">Peran: {{ $project->role }}</p>
+                <p class="text-xs text-blue-600 font-semibold tracking-tight">Peran: {{ $project->role }}</p>
                 <h4 class="font-display font-extrabold text-xl text-slate-900 group-hover:text-blue-600 transition duration-200 leading-snug">
                     {{ $project->title }}
                 </h4>
@@ -122,7 +122,7 @@
                     </svg>
                 </a>
             @else
-                <span class="text-xs text-slate-400 font-mono">MAKSUNIT Brand</span>
+                <span class="text-xs text-slate-400 font-medium">MAKSUNIT Brand</span>
             @endif
         </div>
     </div>
@@ -138,8 +138,8 @@
             <!-- Top Bento Header Row (Index Number & Category Tag) -->
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-blue-600/90 tracking-widest uppercase">
-                        // {{ $indexNumber }}
+                    <span class="text-xs font-bold text-blue-600/90 tracking-wider">
+                        KARYA {{ $indexNumber }}
                     </span>
                     @if($project->is_featured)
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white flex items-center gap-1 shadow-sm">
@@ -147,7 +147,7 @@
                         </span>
                     @endif
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
                     {{ $project->category }}
                 </span>
             </div>
@@ -167,14 +167,14 @@
                 @else
                     <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-slate-100 via-blue-50 to-indigo-50 p-6 text-center">
                         <span class="font-display font-extrabold text-xl text-blue-800">{{ $project->title }}</span>
-                        <span class="text-xs text-blue-600 font-mono mt-1 font-semibold">{{ $project->category }}</span>
+                        <span class="text-xs text-blue-600 mt-1 font-semibold">{{ $project->category }}</span>
                     </div>
                 @endif
             </div>
 
             <!-- Body Information -->
             <div class="space-y-2">
-                <p class="text-xs font-mono text-blue-600 font-bold tracking-tight">Peran: {{ $project->role }}</p>
+                <p class="text-xs text-blue-600 font-semibold tracking-tight">Peran: {{ $project->role }}</p>
                 <h4 class="font-display font-extrabold text-xl text-slate-900 group-hover:text-blue-600 transition duration-200 leading-snug">
                     {{ $project->title }}
                 </h4>

@@ -19,7 +19,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <!-- Nama Lengkap Field -->
             <div>
-                <label for="contact_name" class="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <label for="contact_name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Nama Lengkap <span class="text-blue-600">*</span>
                 </label>
                 <input 
@@ -35,7 +35,7 @@
 
             <!-- Alamat Email Field -->
             <div>
-                <label for="contact_email" class="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <label for="contact_email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Alamat Email <span class="text-blue-600">*</span>
                 </label>
                 <input 
@@ -52,7 +52,7 @@
 
         <!-- Subjek Pesan Field -->
         <div>
-            <label for="contact_subject" class="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label for="contact_subject" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                 Subjek / Keperluan <span class="text-blue-600">*</span>
             </label>
             <input 
@@ -68,7 +68,7 @@
 
         <!-- Isi Pesan Field -->
         <div>
-            <label for="contact_body" class="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label for="contact_body" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                 Pesan & Rincian Kebutuhan <span class="text-blue-600">*</span>
             </label>
             <textarea 

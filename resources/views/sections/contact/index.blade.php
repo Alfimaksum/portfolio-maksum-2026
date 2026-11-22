@@ -1,10 +1,8 @@
 <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 pb-24">
     <!-- Section Header -->
     <div class="text-center max-w-2xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 text-blue-600 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold mb-3">
-            <span class="w-6 h-px bg-blue-600"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-3">
             <span>Mari Berkolaborasi</span>
-            <span class="w-6 h-px bg-blue-600"></span>
         </div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
             Hubungi Saya

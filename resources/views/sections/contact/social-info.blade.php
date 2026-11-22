@@ -4,8 +4,7 @@
 
     <div class="relative z-10 space-y-6">
         <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-3">
                 <span>Kontak Langsung</span>
             </div>
             <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">Kanal Komunikasi</h3>
@@ -24,7 +23,7 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="text-[11px] text-slate-500 font-mono font-bold uppercase tracking-wider">Alamat Surel</p>
+                        <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Alamat Surel</p>
                         <a href="mailto:{{ $profile->email }}" class="text-sm font-bold text-slate-800 hover:text-blue-600 transition duration-200">
                             {{ $profile->email }}
                         </a>
@@ -41,7 +40,7 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="text-[11px] text-slate-500 font-mono font-bold uppercase tracking-wider">Telepon / WhatsApp</p>
+                        <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Telepon / WhatsApp</p>
                         <a href="tel:{{ $profile->phone }}" class="text-sm font-bold text-slate-800 hover:text-blue-600 transition duration-200">
                             {{ $profile->phone }}
                         </a>
@@ -58,7 +57,7 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-[11px] text-slate-500 font-mono font-bold uppercase tracking-wider">Lokasi Domisili</p>
+                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Lokasi Domisili</p>
                     <p class="text-sm font-bold text-slate-800">
                         Malang, Jawa Timur, Indonesia
                     </p>

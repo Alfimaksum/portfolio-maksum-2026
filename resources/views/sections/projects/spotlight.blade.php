@@ -35,11 +35,8 @@
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white shadow-md shadow-blue-500/25">
                     <span>★</span> Sorotan Utama
                 </span>
-                <span class="px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-white/80 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/80 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
                     {{ $project?->category ?? 'Aplikasi Web & Mobile' }}
-                </span>
-                <span class="text-xs font-mono font-bold text-slate-400">
-                    // 00 SPOTLIGHT
                 </span>
             </div>
 
@@ -49,7 +46,7 @@
             </h3>
 
             <!-- Role Indicator -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-blue-50/70 border border-blue-100 text-blue-700 text-xs sm:text-sm font-mono font-semibold">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-blue-50/70 border border-blue-100 text-blue-700 text-xs sm:text-sm font-medium">
                 <span>Peran:</span>
                 <span class="font-bold">{{ $role }}</span>
             </div>
@@ -63,7 +60,7 @@
                 <!-- Visual Gallery Preview Strip for Design / Photo Spotlight -->
                 @if(count($galleryImages) > 0)
                     <div class="pt-2">
-                        <p class="text-xs font-mono text-slate-500 font-bold uppercase tracking-wider mb-2.5">Koleksi Galeri Karya ({{ count($galleryImages) }} foto)</p>
+                        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-2.5">Koleksi Galeri Karya ({{ count($galleryImages) }} foto)</p>
                         <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
                             @foreach($galleryImages as $img)
                                 <div class="w-24 h-24 rounded-2xl overflow-hidden bg-slate-100 border border-white/80 shrink-0 shadow-md hover:scale-105 transition duration-300">
@@ -141,7 +138,7 @@
                             FC
                         </div>
                         <p class="font-display font-bold text-2xl tracking-tight">Arsitektur FitCore</p>
-                        <p class="text-xs text-blue-100 font-mono mt-1 font-semibold uppercase tracking-wider">Enterprise Wellness Engine</p>
+                        <p class="text-xs text-blue-100 mt-1 font-semibold uppercase tracking-wider">Enterprise Wellness Engine</p>
                     </div>
                 @endif
             </div>

@@ -64,9 +64,8 @@
 >
     <!-- Section Header (Editorial Style) -->
     <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            <span>Karya Terpilih & Eksplorasi Digital</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4">
+            <span>Portofolio & Rekayasa</span>
         </div>
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
             Portofolio Rekayasa & <span class="blue-gradient-text">Kreativitas Visual</span>
@@ -85,7 +84,7 @@
             :class="activeFilter === 'all' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25 -translate-y-0.5' : 'bg-white/80 backdrop-blur-md text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300'"
         >
             <span>Semua Karya</span>
-            <span class="text-xs px-2 py-0.5 rounded-full font-mono" :class="activeFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold" :class="activeFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
                 {{ $counts['all'] }}
             </span>
         </button>
@@ -97,7 +96,7 @@
             :class="activeFilter === 'Web & Mobile' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25 -translate-y-0.5' : 'bg-white/80 backdrop-blur-md text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300'"
         >
             <span>💻 Web & Mobile</span>
-            <span class="text-xs px-2 py-0.5 rounded-full font-mono" :class="activeFilter === 'Web & Mobile' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold" :class="activeFilter === 'Web & Mobile' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
                 {{ $counts['web_mobile'] }}
             </span>
         </button>
@@ -109,7 +108,7 @@
             :class="activeFilter === 'UI/UX Design' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25 -translate-y-0.5' : 'bg-white/80 backdrop-blur-md text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300'"
         >
             <span>✨ UI/UX Design</span>
-            <span class="text-xs px-2 py-0.5 rounded-full font-mono" :class="activeFilter === 'UI/UX Design' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold" :class="activeFilter === 'UI/UX Design' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
                 {{ $counts['ui_ux'] }}
             </span>
         </button>
@@ -121,7 +120,7 @@
             :class="activeFilter === 'Graphic Design' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25 -translate-y-0.5' : 'bg-white/80 backdrop-blur-md text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300'"
         >
             <span>🎨 Graphic & Apparel</span>
-            <span class="text-xs px-2 py-0.5 rounded-full font-mono" :class="activeFilter === 'Graphic Design' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold" :class="activeFilter === 'Graphic Design' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">
                 {{ $counts['graphic'] }}
             </span>
         </button>
@@ -220,7 +219,7 @@
             <!-- Modal Header Strip -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-3">
-                    <span class="px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200" x-text="selectedProject?.category"></span>
+                    <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200" x-text="selectedProject?.category"></span>
                     <template x-if="selectedProject?.is_featured">
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm">
                             ★ Unggulan
@@ -275,7 +274,7 @@
                         </button>
 
                         <!-- Counter Pill -->
-                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-mono">
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-medium">
                             <span x-text="activeGalleryIndex + 1"></span> / <span x-text="selectedProject.gallery_urls.length"></span> Foto
                         </div>
                     </div>
@@ -305,7 +304,7 @@
 
             <!-- Title & Role -->
             <div class="space-y-2">
-                <p class="text-xs sm:text-sm font-mono text-blue-600 font-bold tracking-tight">
+                <p class="text-xs sm:text-sm font-semibold text-blue-600 tracking-tight">
                     Peran / Posisi: <span x-text="selectedProject?.role"></span>
                 </p>
                 <h3 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight" x-text="selectedProject?.title"></h3>
@@ -319,10 +318,10 @@
             <!-- Tech Stack List -->
             <template x-if="selectedProject?.tech_stack && selectedProject.tech_stack.length > 0">
                 <div class="space-y-2 pt-1">
-                    <p class="text-xs font-mono uppercase tracking-wider font-bold text-slate-500">Toolkit & Arsitektur Digunakan:</p>
+                    <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Toolkit & Arsitektur Digunakan:</p>
                     <div class="flex flex-wrap gap-2">
                         <template x-for="tech in selectedProject.tech_stack" :key="tech">
-                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-mono font-semibold bg-white text-blue-700 border border-blue-200 shadow-sm" x-text="tech"></span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-medium bg-white text-blue-700 border border-blue-200 shadow-sm" x-text="tech"></span>
                         </template>
                     </div>
                 </div>
@@ -365,7 +364,7 @@
                 <button 
                     @click="closeModal()" 
                     type="button" 
-                    class="px-5 py-2.5 rounded-xl text-xs font-mono font-semibold text-slate-500 hover:text-slate-800 transition"
+                    class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
                 >
                     Tutup (Esc)
                 </button>

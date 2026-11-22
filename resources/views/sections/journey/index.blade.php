@@ -41,9 +41,8 @@
 <section id="journey" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
     <!-- Section Header (Editorial Style) -->
     <div class="text-center max-w-2xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            <span>Pendidikan, Dedikasi & Pengalaman</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4">
+            <span>Pendidikan & Pengalaman</span>
         </div>
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
             Perjalanan <span class="blue-gradient-text">Akademik & Profesional</span>
@@ -92,10 +91,10 @@
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200/80 shadow-sm">
                                     {{ $exp->type }}
                                 </span>
-                                <span class="text-xs font-mono font-bold text-slate-500 bg-slate-50/80 px-3 py-1 rounded-full border border-slate-200">
+                                <span class="text-xs font-semibold text-slate-600 bg-slate-50/80 px-3 py-1 rounded-full border border-slate-200">
                                     {{ $exp->start_date ? \Carbon\Carbon::parse($exp->start_date)->format('M Y') : 'Mulai' }} — 
                                     {{ $exp->end_date ? \Carbon\Carbon::parse($exp->end_date)->format('M Y') : 'Sekarang' }}
                                 </span>
@@ -111,7 +110,7 @@
                         <!-- Skills Gained Pills -->
                         @if(is_array($exp->skills_gained) && count($exp->skills_gained) > 0)
                             <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5 items-center">
-                                <span class="text-xs text-blue-600 font-mono font-bold mr-1">Kompetensi Utama:</span>
+                                <span class="text-xs text-blue-600 font-semibold mr-1">Kompetensi Utama:</span>
                                 @foreach($exp->skills_gained as $skillGained)
                                     <x-badges.tech-pill :name="$skillGained" />
                                 @endforeach

@@ -29,8 +29,7 @@
 <section id="certificates" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
     <!-- Section Header (Editorial Style) -->
     <div class="text-center max-w-2xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/80 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4">
             <span>Kredensial & Validasi Resmi</span>
         </div>
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
@@ -54,10 +53,10 @@
                 <div class="space-y-4 relative z-10">
                     <!-- Top Index & Issuer Pill -->
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <span class="text-xs font-mono font-bold text-blue-600/90 tracking-widest uppercase">
-                            // {{ $certNum }}
+                        <span class="text-xs font-bold text-blue-600/90 tracking-wider">
+                            SERTIFIKAT {{ $certNum }}
                         </span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200/80">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                             Terverifikasi
                         </span>
                     </div>
@@ -82,7 +81,7 @@
                             Penerbit: <span class="text-blue-600 font-semibold">{{ $cert->issuer }}</span>
                         </p>
                         @if(!empty($cert->issue_date))
-                            <p class="text-xs font-mono text-slate-400 mt-1">
+                            <p class="text-xs text-slate-500 mt-1 font-medium">
                                 Waktu Terbit: {{ \Carbon\Carbon::parse($cert->issue_date)->translatedFormat('F Y') }}
                             </p>
                         @endif
@@ -91,7 +90,7 @@
 
                 @if(!empty($cert->credential_url))
                     <div class="mt-5 pt-3 border-t border-slate-100 relative z-10 flex items-center justify-between">
-                        <span class="text-xs text-slate-400 font-mono">Status Kredensial</span>
+                        <span class="text-xs text-slate-500 font-medium">Status Kredensial</span>
                         <a 
                             href="{{ $cert->credential_url }}" 
                             target="_blank" 
