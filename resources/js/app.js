@@ -1,11 +1,9 @@
-import { initReactComponents } from './bootstrap';
-
 /**
- * Main Frontend Application Entry Point
- * Inisialisasi komponen interaktif React dan micro-interactions
+ * Frontend Application Entry Point
+ * 100% PHP (Laravel 13 + Alpine.js + Tailwind CSS v4)
  */
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initReactComponents);
-} else {
-  initReactComponents();
-}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Interaktivitas UI dan status siap aplikasi
+    console.log('Portfolio Achmad Alfi Maksum — TALL Stack Ready.');
+});
