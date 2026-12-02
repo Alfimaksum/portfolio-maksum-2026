@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: portfolio-maksum
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Portfolio Achmad Alfi Maksum
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false # Generate via: php artisan key:generate --show
+      - key: APP_URL
+        sync: false # Contoh: https://portfolio-maksum.onrender.com
+      - key: APP_LOCALE
+        value: id
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portfolio-maksum-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+
+databases:
+  - name: portfolio-maksum-db
+    plan: free
+    databaseName: portfolio_maksum
+    user: portfolio_user
