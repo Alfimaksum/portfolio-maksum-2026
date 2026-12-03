@@ -43,7 +43,7 @@
                     Eksplorasi folder kaca interaktif di bawah untuk memesan lini apparel MAKSUNIT, konsultasi pengembangan web & UI/UX, serta akses unduhan berkas kredensial resmi.
                 </p>
             </div>
-            <div id="portfolio-folders-root" data-projects='@json($projects)' data-profile='@json($profile)'></div>
+            <div id="portfolio-folders-root" data-projects='@json($folderProjects ?? [])' data-profile='@json($folderProfile ?? null)'></div>
         </div>
 
         <!-- Contact & Discussion Section -->

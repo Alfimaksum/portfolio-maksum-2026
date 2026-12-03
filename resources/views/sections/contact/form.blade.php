@@ -5,6 +5,12 @@
     <form action="{{ route('contact.send') }}" method="POST" class="space-y-5 relative z-10">
         @csrf
 
+        <!-- Honeypot anti-spam (tetap tersembunyi dari pengguna manusia) -->
+        <div class="hidden" aria-hidden="true">
+            <label for="contact_website">Website</label>
+            <input type="text" name="website" id="contact_website" value="" tabindex="-1" autocomplete="off">
+        </div>
+
         @if(isset($errors) && $errors->any())
             <div class="p-4 rounded-2xl bg-rose-50/90 backdrop-blur-md border border-rose-200 text-rose-700 text-xs sm:text-sm">
                 <p class="font-bold mb-1">Mohon periksa kembali formulir Anda:</p>

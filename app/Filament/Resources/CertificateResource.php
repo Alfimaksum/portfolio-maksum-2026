@@ -50,6 +50,7 @@ class CertificateResource extends Resource
                         Forms\Components\FileUpload::make('image_path')
                             ->label('Certificate Image / Scan')
                             ->image()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->directory('certificates')
                             ->imageEditor()
                             ->maxSize(5120)

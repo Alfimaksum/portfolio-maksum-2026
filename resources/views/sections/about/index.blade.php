@@ -17,7 +17,7 @@
 
             <!-- Narrative Content -->
             <div class="text-slate-600 text-base sm:text-lg leading-relaxed space-y-4 font-normal">
-                {!! !empty($profile->about_me) ? $profile->about_me : 'Mahasiswa tingkat akhir D-IV Sistem Informasi Bisnis Politeknik Negeri Malang yang bersemangat dalam membangun aplikasi web modern (Laravel & Flutter) sekaligus merancang antarmuka UI/UX dan identitas merek yang estetis.' !!}
+                {!! !empty($profile->about_me) ? \App\Models\Profile::sanitizeAboutMe($profile->about_me) : 'Mahasiswa tingkat akhir D-IV Sistem Informasi Bisnis Politeknik Negeri Malang yang bersemangat dalam membangun aplikasi web modern (Laravel & Flutter) sekaligus merancang antarmuka UI/UX dan identitas merek yang estetis.' !!}
             </div>
 
             <!-- Stats Counter Partial (Bento Micro Stats) -->

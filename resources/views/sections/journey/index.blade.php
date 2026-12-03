@@ -53,7 +53,20 @@
     </div>
 
     <!-- Alpine.js Timeline Tab System Container -->
-    <div x-data="{ activePhase: 'all' }" class="max-w-4xl mx-auto">
+    <div
+        x-data="{
+            activePhase: 'all',
+            matchesPhase(phase, type) {
+                if (this.activePhase === 'all' || this.activePhase === phase) return true;
+                if (this.activePhase === 'SMK Telkom' && phase.includes('SMK')) return true;
+                if (this.activePhase === 'HMTI/Organisasi') {
+                    return phase.includes('HMTI') || phase.includes('Organis') || type === 'Organisasi' || type === 'Organization';
+                }
+                return false;
+            }
+        }"
+        class="max-w-4xl mx-auto"
+    >
         <!-- Tab Pills Partial -->
         @include('sections.journey.phase-tab', ['phases' => $dbPhases])
 
@@ -62,11 +75,11 @@
             @foreach($timelineItems as $exp)
                 @php
                     $phaseVal = $exp->phase ?? '';
-                    $matchCondition = "activePhase === 'all' || activePhase === '{$phaseVal}' || (activePhase === 'SMK Telkom' && '{$phaseVal}'.includes('SMK')) || (activePhase === 'HMTI/Organisasi' && ('{$phaseVal}'.includes('HMTI') || '{$phaseVal}'.includes('Organis') || '{$exp->type}' === 'Organisasi' || '{$exp->type}' === 'Organization'))";
+                    $typeVal = $exp->type ?? '';
                 @endphp
 
                 <div 
-                    x-show="{{ $matchCondition }}"
+                    x-show="matchesPhase({{ Js::from($phaseVal) }}, {{ Js::from($typeVal) }})"
                     x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 translate-y-3"
                     x-transition:enter-end="opacity-100 translate-y-0"

@@ -31,7 +31,26 @@ class PortfolioController extends Controller
         $experiences = Experience::orderBy('start_date', 'desc')->get();
         $certificates = Certificate::orderBy('issue_date', 'desc')->get();
 
-        return view('index', compact('profile', 'skills', 'projects', 'experiences', 'certificates'));
+        // Batasi data yang diserialisasikan ke atribut DOM publik untuk komponen React
+        $folderProfile = [
+            'name' => $profile->name,
+            'cv_file_path' => $profile->cv_file_path,
+        ];
+        $folderProjects = $projects->map(fn (Project $p) => [
+            'id' => $p->id,
+            'title' => $p->title,
+            'category' => $p->category,
+        ])->values();
+
+        return view('index', compact(
+            'profile',
+            'skills',
+            'projects',
+            'experiences',
+            'certificates',
+            'folderProfile',
+            'folderProjects',
+        ));
     }
 
     /**
@@ -39,6 +58,11 @@ class PortfolioController extends Controller
      */
     public function sendMessage(Request $request): RedirectResponse
     {
+        // Honeypot anti-spam: abaikan senyap bila field tersembunyi diisi bot
+        if ($request->filled('website')) {
+            return back()->with('success', 'Terima kasih! Pesan Anda telah berhasil terkirim. Saya akan segera merespons pesan Anda.');
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],

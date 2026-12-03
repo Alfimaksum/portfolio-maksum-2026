@@ -52,6 +52,7 @@ class SkillResource extends Resource
                                 Forms\Components\FileUpload::make('icon_path')
                                     ->label('Skill Icon / Logo')
                                     ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->directory('skills')
                                     ->maxSize(2048),
                                 Forms\Components\TextInput::make('order_column')

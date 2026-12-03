@@ -79,6 +79,7 @@ class ProjectResource extends Resource
                         Forms\Components\FileUpload::make('thumbnail_path')
                             ->label('Project Thumbnail / Cover Image')
                             ->image()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->directory('projects')
                             ->imageEditor()
                             ->maxSize(5120)
@@ -87,6 +88,7 @@ class ProjectResource extends Resource
                             ->label('Project Gallery Images (Bento Showcase for Graphic Design & Photography)')
                             ->multiple()
                             ->image()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->directory('projects/gallery')
                             ->reorderable()
                             ->columnSpanFull(),

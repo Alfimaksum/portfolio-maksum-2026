@@ -102,7 +102,7 @@
             <!-- Social Connectivity & Interactive Copy-Email Button -->
             <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <!-- Interactive Copy Email Button (Alpine.js) -->
-                <div x-data="{ copied: false, email: '{{ $profile?->email ?? 'alpimaksum788@gmail.com' }}' }" class="inline-block">
+                <div x-data="{ copied: false, email: {{ Js::from($profile?->email ?? 'alpimaksum788@gmail.com') }} }" class="inline-block">
                     <button 
                         @click="navigator.clipboard.writeText(email); copied = true; setTimeout(() => copied = false, 2500)"
                         type="button"

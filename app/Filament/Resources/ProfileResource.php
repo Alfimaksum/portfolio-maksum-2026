@@ -56,6 +56,7 @@ class ProfileResource extends Resource
                                 Forms\Components\FileUpload::make('avatar_path')
                                     ->label('Avatar / Photo')
                                     ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->directory('avatars')
                                     ->imageEditor()
                                     ->maxSize(5120),

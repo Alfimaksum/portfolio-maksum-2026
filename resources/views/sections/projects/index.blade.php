@@ -129,7 +129,7 @@
     <!-- Featured Spotlight Project (Filtered Dynamically) -->
     @if($featuredProject)
         <div 
-            x-show="matchesFilter('{{ $featuredProject->category }}')" 
+            x-show="matchesFilter({{ Js::from($featuredProject->category) }})" 
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 translate-y-4"
             x-transition:enter-end="opacity-100 translate-y-0"
@@ -159,7 +159,7 @@
                     $isWide = in_array($mod, [0, 3]);
                 @endphp
                 <div 
-                    x-show="matchesFilter('{{ $project->category }}')"
+                    x-show="matchesFilter({{ Js::from($project->category) }})"
                     x-transition:enter="transition ease-out duration-300"
                     x-transition:enter-start="opacity-0 scale-95"
                     x-transition:enter-end="opacity-100 scale-100"
@@ -167,7 +167,7 @@
                     x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-95"
                     class="flex flex-col transition-all duration-300"
-                    :class="(activeFilter === 'UI/UX Design') ? 'col-span-12 lg:col-span-10 lg:col-start-2' : '{{ $spanClass }}'"
+                    :class="(activeFilter === 'UI/UX Design') ? 'col-span-12 lg:col-span-10 lg:col-start-2' : {{ Js::from($spanClass) }}"
                 >
                     @include('sections.projects.project-card', [
                         'project' => $project,

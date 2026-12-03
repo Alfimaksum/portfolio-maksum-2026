@@ -1,11 +1,21 @@
+import Alpine from 'alpinejs';
+import intersect from '@alpinejs/intersect';
 import { initReactComponents } from './bootstrap';
 
 /**
  * Main Frontend Application Entry Point
- * Inisialisasi komponen interaktif React dan micro-interactions
+ * Inisialisasi Alpine.js (beserta plugin Intersect) dan komponen interaktif React
  */
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initReactComponents);
-} else {
+window.Alpine = Alpine;
+Alpine.plugin(intersect);
+
+const bootstrapFrontend = () => {
+  Alpine.start();
   initReactComponents();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapFrontend);
+} else {
+  bootstrapFrontend();
 }
