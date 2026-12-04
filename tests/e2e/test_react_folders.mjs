@@ -23,6 +23,15 @@ async function testReactFolders() {
   });
   await page.waitForTimeout(1000);
 
+  // Pastikan header Sentra Bisnis hanya muncul satu kali (tidak ganda/bertumpuk)
+  const sentraHeadingsCount = await page.$$eval('h2', els =>
+    els.filter(el => el.innerText.includes('Sentra Bisnis')).length
+  );
+  console.log(`Jumlah heading "Sentra Bisnis" di halaman: ${sentraHeadingsCount}`);
+  if (sentraHeadingsCount !== 1) {
+    throw new Error(`Diharapkan 1 heading "Sentra Bisnis", ditemukan ${sentraHeadingsCount}`);
+  }
+
   // Tunggu elemen folder muncul di dalam root
   await page.waitForSelector('#portfolio-folders-root .gf-root', { state: 'attached', timeout: 10000 });
   const folders = await page.$$('#portfolio-folders-root .gf-root');

@@ -105,23 +105,9 @@ export default function PortfolioFoldersShowcase({
   ];
 
   return (
-    <section className="relative w-full py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <div className="relative w-full">
       {/* Background Decorative Mesh & Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[28rem] bg-linear-to-r from-blue-300/15 via-indigo-200/15 to-sky-300/10 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      {/* Header Section (Clear Commercial & Career Purpose) */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 text-blue-700 font-mono text-xs uppercase tracking-wider font-semibold mb-4 shadow-sm shadow-blue-500/5">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-          <span>Sentra Bisnis, Katalog Apparel & Berkas Karir</span>
-        </div>
-        <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
-          Sentra Bisnis & <span className="blue-gradient-text">Arsip Profesional</span>
-        </h2>
-        <p className="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
-          Sentuh dan bentangkan map kaca untuk mengakses katalog pakaian MAKSUNIT, paket konsultasi freelance (Web, UI/UX, Graphic Design) langsung ke WhatsApp, serta berkas kredensial resmi untuk keperluan rekrutmen.
-        </p>
-      </div>
 
       {/* 3 Glass Folder Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8 justify-items-center items-end max-w-6xl mx-auto">
@@ -173,6 +159,6 @@ export default function PortfolioFoldersShowcase({
           />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
