@@ -91,7 +91,8 @@
         }
         .reveal-on-scroll.is-revealed {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
+            will-change: auto;
         }
     </style>
 </head>

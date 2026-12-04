@@ -60,25 +60,55 @@ async function testFilters() {
   const resetCount = await countVisibleCards();
   console.log(`[Semua Karya (Reset)] Jumlah kartu terlihat: ${resetCount}`);
 
-  // 5. Uji Buka & Tutup Modal Galeri/Detail
-  console.log('\n--> Menguji Interaksi Modal Lightbox Detail Proyek');
-  const spotlightBtn = await page.$('#projects button:has-text("Detail Proyek & Galeri")');
-  if (spotlightBtn) {
-    await spotlightBtn.click();
+  // 5. Uji Buka, Posisi Viewport (Terpusat & Tidak Terpotong), & Tutup Modal Galeri/Detail
+  console.log('\n--> Menguji Interaksi Modal Lightbox Detail Proyek (termasuk MAKSUNIT Apparel Work Jacket)');
+  const maksunitCardBtn = await page.locator('#projects div:has(h4:has-text("MAKSUNIT Apparel Work Jacket")) button:has-text("Detail & Galeri")').first();
+  if (await maksunitCardBtn.count() > 0) {
+    await maksunitCardBtn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await maksunitCardBtn.click();
     await page.waitForTimeout(600);
-    const isModalOpen = await page.$eval('div[x-show="selectedProject !== null"]', el =>
-      window.getComputedStyle(el).display !== 'none'
-    );
-    console.log('Status Modal Terbuka:', isModalOpen);
+
+    const modalGeometry = await page.$eval('[data-project-modal-card]', el => {
+      const rect = el.getBoundingClientRect();
+      return {
+        display: window.getComputedStyle(el).display,
+        top: rect.top,
+        bottom: rect.bottom,
+        left: rect.left,
+        right: rect.right,
+        viewportHeight: window.innerHeight,
+        viewportWidth: window.innerWidth,
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        inBody: el.parentElement?.parentElement === document.body,
+      };
+    });
+    console.log('Geometri Modal (MAKSUNIT):', modalGeometry);
+
+    if (
+      modalGeometry.display === 'none' ||
+      !modalGeometry.inBody ||
+      modalGeometry.top < 0 ||
+      modalGeometry.bottom > modalGeometry.viewportHeight ||
+      modalGeometry.left < 0 ||
+      modalGeometry.right > modalGeometry.viewportWidth ||
+      modalGeometry.scrollWidth > modalGeometry.clientWidth + 1
+    ) {
+      throw new Error('Modal terpotong atau tidak terpusat di viewport: ' + JSON.stringify(modalGeometry));
+    }
 
     const closeBtn = await page.$('button[aria-label="Tutup Jendela Detail"]');
     if (closeBtn) {
       await closeBtn.click();
       await page.waitForTimeout(600);
-      const isModalClosed = await page.$eval('div.fixed.inset-0.z-50', el =>
+      const isModalClosed = await page.$eval('[data-project-modal-card]', el =>
         window.getComputedStyle(el).display === 'none'
       );
       console.log('Status Modal Tertutup:', isModalClosed);
+      if (!isModalClosed) {
+        throw new Error('Modal gagal tertutup setelah klik tombol Tutup.');
+      }
     }
   }
 
